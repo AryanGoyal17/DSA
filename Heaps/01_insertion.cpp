@@ -1,51 +1,47 @@
-// Insertion in a heap
-
+// Insertion in a min-heap
 #include <bits/stdc++.h>
 using namespace std;
 
 class Heap {
+public:
+    vector<int> v;
 
-    public:
-        vector <int> v;
-        
-        void insert(int value){
-            v.push_back(value);
-            int curr_index = v.size() - 1;
-            int parent_index = (curr_index - 1) / 2;
+    void insert(int value) {
+        v.push_back(value);
+        int curr_index = v.size() - 1;
 
-            while(curr_index != 0){
-                if(v[parent_index] > v[curr_index]){
-                    swap(v[parent_index], v[curr_index]);
-                }
-                else{
-                    break;
-                }
+        while (curr_index > 0) {
+            int parent_index = (curr_index - 1) / 2;   // recomputed every iteration (mistake now fixed!)
 
+            if (v[parent_index] > v[curr_index]) {
+                swap(v[parent_index], v[curr_index]);
                 curr_index = parent_index;
+            } else {
+                break;
             }
         }
+    }
 };
 
-int main(){
-
+int main() {
     Heap* h1 = new Heap();
-
     int n;
     cin >> n;
-
-    for(int i = 0; i < n; i++){
+    for (int i = 0; i < n; i++) {
         int value;
         cin >> value;
-        h1 -> insert(value);
+        h1->insert(value);
     }
-
-    for(auto i: h1 -> v){
+    for (auto i : h1->v) {
         cout << i << " ";
     }
     cout << endl;
 
-    // Time complexity -- Single insert (O(logk)) {k = no of elems currently in heap}, all n elem insert -- O(nlogn)
-    // Space complexity -- O(1) [auxiliary], O(N) -> for elems of heap
+    delete h1;   // avoid the memory leak
+
+    // Time complexity -- single insert O(log k) {k = no. of elems currently in heap},
+    //                    all n inserts -> O(n log n)
+    // Space complexity -- O(1) auxiliary, O(n) for the heap's elements
 
     return 0;
 }
